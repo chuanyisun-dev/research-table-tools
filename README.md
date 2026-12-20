@@ -19,3 +19,12 @@
     python -B interval-lab/test_lab.py -v
 
 演示三组均值比较，保留纳入记录、缺失与越界原因，分别报告原始及多重比较校正后的结果。
+
+## [Plot Witness 1.0 · 科研数据可视化](plot-witness/)
+
+[使用入口](plot-witness/SKILL.md) · [图表规范与复核说明](plot-witness/SUBMISSION.md)
+
+    python -B plot-witness/draw.py plot-witness/demo.csv plot-witness/plan.json plot-trial
+    python -B plot-witness/test_plot.py -v
+
+从合成数据生成科研图、灰度预览与图注，再逐点核对导出 SVG 中的标记与源表记录。
