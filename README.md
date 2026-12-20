@@ -10,3 +10,12 @@
     python -B table-audit-v2/scripts/workorder.py table-audit-v2/sample/data.csv table-audit-v2/sample/rules.json table-audit-v2/sample/qc.csv trial
 
 先查看 trial/checks.json 和 trial/review/review.md，再按源记录号核对 trial/run/ledger.jsonl。样例仅用于验证程序行为，不含正式评测数据。
+
+## [Interval Lab 1.0 · 统计分析与结果解读](interval-lab/)
+
+[使用入口](interval-lab/SKILL.md) · [分析方法、依赖与示例](interval-lab/SUBMISSION.md)
+
+    python -B interval-lab/analyze.py interval-lab/example.csv interval-lab/plan.json stats-trial
+    python -B interval-lab/test_lab.py -v
+
+演示三组均值比较，保留纳入记录、缺失与越界原因，分别报告原始及多重比较校正后的结果。

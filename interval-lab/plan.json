@@ -1,0 +1,1 @@
+{"case_id":"illustration","design":"independent","group":"arm","levels":["A","B","C"],"id":"id","value":"score","unit":"points","min":0,"max":100,"missing":["NA"],"basis":"Synthetic scale 0 to 100, one score per independent subject. Preplanned two-sided group means.","plot":true,"seed":17,"alpha":0.05}
