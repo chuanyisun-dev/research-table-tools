@@ -1,0 +1,10 @@
+{
+ "case_id":"demo-only","key":["id","metric"],"deduplicate":true,
+ "blank_invalid":["value"],"blank_reason":"demo QC permits invalid numeric cells to be cleared; retain independent bounds",
+ "ordered":[{"columns":["lo","hi"],"reason":"demo QC requires lower <= upper in target units"}],
+ "fields":{
+ "value":{"type":"number","by":"metric","unit_column":"unit","missing":{"ND":"not_detected"},"reason":"demo QC table"},
+ "lo":{"type":"number","reason":"demo lower bound in target units"},
+ "hi":{"type":"number","reason":"demo upper bound in target units"}
+ }
+}

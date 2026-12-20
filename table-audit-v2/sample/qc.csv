@@ -1,0 +1,5 @@
+field,metric,unit,target,scale,offset,min,max,reason
+value,A,g,mg,1000,0,0,10,example A §1
+value,A,mg,mg,1,0,0,10,example A §1
+value,B,fraction,%,100,0,0,100,example B §2
+value,B,%,%,1,0,0,100,example B §2

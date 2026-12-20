@@ -1,0 +1,14 @@
+{
+ "case_id":"synthetic-quality",
+ "key":["sample","metric"],
+ "deduplicate":true,
+ "fields":{
+   "sample":{"type":"text","normalize":true,"case":"upper","reason":"示例编码忽略大小写和首尾空白，保留前导零"},
+   "metric":{"type":"text","trim":true,"aliases":{"Mass":"mass"},"reason":"示例指标别名映射"},
+   "value":{"type":"number","by":"metric","unit_column":"unit","missing":{"ND":"not_detected","NA":"not_reported"},"reason":"按示例指标换算后核查上下限，禁止填补",
+      "metrics":{
+       "mass":{"target":"mg","units":{"g":["1000","0"],"mg":["1","0"],"μg":["0.001","0"],"µg":["0.001","0"]},"min":"0","max":"1000"},
+       "rate":{"target":"%","units":{"fraction":["100","0"],"%":["1","0"]},"min":"0","max":"100"}
+      }}
+ }
+}
