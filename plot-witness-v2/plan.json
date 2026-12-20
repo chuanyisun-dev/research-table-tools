@@ -1,0 +1,1 @@
+{"kind":"scatter","group":"route","id":"lot","x":"duration","y":"yield","xlabel":"Duration (h)","ylabel":"Yield (%)","title":"Yield by duration and route","purpose":"Compare independent batches across three routes.","basis":"Synthetic batches, one measurement per lot. ND marks an unavailable outcome.","missing":{"yield":["ND"]},"mm":[150,106],"area":34}

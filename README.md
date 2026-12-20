@@ -28,3 +28,19 @@
     python -B plot-witness/test_plot.py -v
 
 从合成数据生成科研图、灰度预览与图注，再逐点核对导出 SVG 中的标记与源表记录。
+
+## [Evidence Flow · 科研多步骤数据分析](evidence-flow/)
+
+[方法与样例](evidence-flow/SUBMISSION.md) · [使用入口](evidence-flow/SKILL.md)
+
+    python -B evidence-flow/flow.py evidence-flow/example.csv evidence-flow/plan.json flow-trial
+
+逐行核对统计表、图与文字报告。加 --resume 可复核已完成的运行。
+
+## [Plot Witness 2.0 · 多变量可视化](plot-witness-v2/)
+
+[方法与样例](plot-witness-v2/SUBMISSION.md) · [使用入口](plot-witness-v2/SKILL.md)
+
+    python -B plot-witness-v2/matrix.py plot-witness-v2/matrix.csv plot-witness-v2/matrix.json matrix-trial
+
+逐对显示样本量与有符号的相关系数，复查 SVG 标签和填色。

@@ -1,0 +1,1 @@
+{"columns":["time","temp","output","loss","ref"],"labels":{"time":"Time (h)","temp":"Temp (°C)","output":"Output (g)","loss":"Loss (%)","ref":"Control"},"method":"spearman","title":"Batch measurements","basis":"Synthetic example, eight batches. Output missing in one batch. Control is constant."}
