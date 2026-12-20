@@ -44,3 +44,12 @@
     python -B plot-witness-v2/matrix.py plot-witness-v2/matrix.csv plot-witness-v2/matrix.json matrix-trial
 
 逐对显示样本量与有符号的相关系数，复查 SVG 标签和填色。
+
+## [Paper Stage · 论文转学术 PPT](paper-stage/)
+
+[执行入口](paper-stage/SKILL.md) · [参数、测试和使用限制](paper-stage/SUBMISSION.md)
+
+    python -B paper-stage/test_stage.py -v
+    python -B paper-stage/test_stage.py demo trial
+
+用合成材料演示页级证据核对、模板填充、演讲者备注和渲染复核。仓库不包含实际论文、参赛执行记录或评测数据。
