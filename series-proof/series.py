@@ -118,4 +118,3 @@ def compile_plan(plan,dest):
     (out/'mapping.json').write_text(json.dumps(dict(style=s,roles=p['roles'],assets=p['assets'],figures=log),ensure_ascii=False,indent=2),'utf8')
 
 if __name__=='__main__':compile_plan(*sys.argv[1:])
-

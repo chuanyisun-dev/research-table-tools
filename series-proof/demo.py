@@ -47,4 +47,3 @@ def demo(root):
     p['figures'][0]['nodes'][0]['lines']=['Unbreakable'*6]
     make(p,'overflow')
 if __name__=='__main__':demo(sys.argv[1])
-

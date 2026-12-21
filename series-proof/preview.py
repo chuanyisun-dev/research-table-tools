@@ -37,4 +37,3 @@ def preview(folder,channel=None):
     (d/'review.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2),'utf8')
     return [c['id'] for c in checks if c['issues']]
 if __name__=='__main__':print('Review flags:',preview(*sys.argv[1:]))
-
