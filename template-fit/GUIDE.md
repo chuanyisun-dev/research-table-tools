@@ -1,6 +1,20 @@
-# 复跑指南 · 1.0
+# 复跑指南 · 2.0
 
 本地 Python 3.10+，python-pptx 1.0.2、Pillow、PyMuPDF、lxml。先检查环境，缺依赖仅在获准时安装。用 PowerPoint 或 LibreOffice 导出，确保字体可用。脚本无需联网。下列 S 代表 SKILL.md 所在目录，所有输出用新的工作目录，路径有空格时加引号。
+
+## 2.0 快速路径
+
+先列案例硬性约束和事实来源，再决定工具。扫描材料、复杂动画、要求原位保留对象或没有可继承槽位时，按主流程在原生软件中处理。常用标题、正文、单表或单图布局可用下列入口。S 为 Skill 目录。使用全新工作目录，不覆盖历史产物。
+
+1. 用下文 scan 盘点版式，inventory 提取旧稿。先写计划。在每页 sources 写实际页码、定位和完整短引文，数字需带比较对象、单位和条件。两列表格若原文直接写明唯一行名和值，程序检查是否串行。多列表格在页内另列 bindings，如 [{"cell":[2,2],"source":1,"excerpt":"Before 42 ms"}]。行、列和页内引用序号从 1 开始，摘录必须含行名和对应值。重复条件、区间、跨页表和换算请人工逐项核对。
+2. python -B S/workflow.py run source.pdf target.pptx start.pptx plan.json run01 。无起始稿使用 - 。有 LibreOffice 时自动导出。若使用 PowerPoint，先按下文 fit.py adapt 生成，再导出实际 talk.pdf，运行 python -B S/workflow.py finish source.pdf target.pptx run01 run01/talk.pdf 。finish 重新核对原论文、目标模板、计划和输出文件。退出码 2 表示需复核，异常中断不得沿用旧报告。
+3. 查看 handoff.json 逐页来源、版式索引、继承摘要、备注要素、字号与疑点。render.json 记录报警详情。区域检查按 PDF 词中心坐标归属单元格，裁图检查位置（容差 2 pt）和渲染缩略图色差（RGB 平均绝对差大于 12 提醒）。合并单元格、分块图像、透明图、不可选文字及复杂阅读顺序可能误报。自动化不覆盖语义与实际投影质量。按逐页原图完成目检，不能把 visual_review=pending 改写为已通过。
+4. 仅将案例要求的成稿、映射、导出和元数据放入指定目录。内部 handoff.json 不能替代案例的 result.json。调整计划后换目录重新生成，旧输出只用于差异对比。
+
+### 复现有针对性的故障测试
+
+执行 trial.py，然后对两套模板实际导出标准 PDF 到各自 talk.pdf。运行 python -B S/compare.py trial。依次交换合成表格中的 42 ms 和 36 ms、仅抹掉 PDF 表内第一行数据值、缩窄第 3 页 PDF 画布 12 pt。测试通过临时副本完成。无故障输入应为 []，其余分别提示行和值冲突、第 2 页 table[2,2]、第 3 页 canvas。与 1.0 对照时，把 compare.py 单独复制至空目录，用 PYTHONPATH 指向旧版目录后运行同一测试，输入必须相同。此处只比较校验器，不测平台基础 Agent。
+
 
 ## 合成示例
 

@@ -48,4 +48,3 @@ def trial(root):
     put(tmp/'plan.json',get(root/'adapted/plan.json'))
     reject(lambda:audit(wide,tmp),'geometry drift on 3')
 if __name__=='__main__':trial(sys.argv[1])
-

@@ -103,4 +103,3 @@ def adapt(paper,template,start,plan,out):
 
 if __name__=='__main__':
     print(dict(inventory=inventory,adapt=adapt,audit=audit)[sys.argv[1]](*sys.argv[2:]))
-

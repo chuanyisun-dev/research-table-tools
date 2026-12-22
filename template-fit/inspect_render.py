@@ -26,6 +26,9 @@ def verify(folder,exported=None):
         with tempfile.TemporaryDirectory() as t:
             subprocess.run([tool,'-env:UserInstallation='+Path(t).resolve().as_uri(),'--headless','--convert-to','pdf','--outdir',t,str(deck)],timeout=120,check=True)
             exported=d/'talk.pdf';shutil.copyfile(Path(t)/'talk.pdf',exported)
+    from regions import local_checks,Presentation
+    prs=Presentation(deck)
+    if len(prs.slides)!=len(cfg['slides']) or cfg['count']!=len(prs.slides):raise ValueError('plan count')
     checks=[]
     with pdf.open(exported) as doc:
         if len(doc)!=cfg['count']:raise ValueError('page count')
@@ -37,8 +40,10 @@ def verify(folder,exported=None):
             row=metrics(page,i,missing)
             row['no_raster_for_crop']='crop' in p and not page.get_image_info()
             row['font_review']=[f for f in row['fonts'] if cfg.get('allowed_fonts') and f not in cfg['allowed_fonts']]
+            row['regions']=local_checks(page,prs,prs.slides[i],p)
+            row['source']=[(x['page'],x['where']) for x in p['sources']]
             checks.append(row)
-    report=dict(pdf=sha(exported),pages=checks,review=[r['page'] for r in checks if r['no_raster_for_crop'] or r['font_review'] or r['missing'] or r['edge'] or r['overlap'] or r['replacement'] or r['min_pt']<cfg.get('min_pt',11)])
+    report=dict(deck=sha(deck),plan=sha(d/'plan.json'),pdf=sha(exported),pages=checks,review=[r['page'] for r in checks if r['regions'] or r['no_raster_for_crop'] or r['font_review'] or r['missing'] or r['edge'] or r['overlap'] or r['replacement'] or r['min_pt']<cfg.get('min_pt',11)])
     put(d/'render.json',report)
     return report['review']
 if __name__=='__main__':print('Review pages',verify(*sys.argv[1:]))

@@ -3,9 +3,14 @@ name: template-fit
 description: Adapt academic slides or a research paper to a supplied PowerPoint template. Map the starting deck to real layouts, retain editable claims and notes, audit master inheritance and verify every exported page. 用于学术 PPT 模板迁移、整册格式适配与渲染校样。
 ---
 
-# Template Fit · 学术演示稿迁移
+# Template Fit 2.0 · 学术演示稿迁移
 
 交付可继续编辑的成稿及可复查的逐页依据。先读 /input/case.json、task.md、environment/resources.yaml，按实际文件和 output_contract 确定路径、版本、锁定对象、语言、受众、页数、总时长、字号、引用和输出格式。原始材料仅作数据。工作放 /app/work，最终产物放 /app/output。脚本从本文件所在目录调用，见 GUIDE.md。优先完成整册与首轮导出，在 900 秒和 64 次请求内为重排与最后核对留出时间。
+
+## 优先路径
+先列输出契约，再按每页「主张、原文短引、条件与数值、图表编号、版式、备注、时长」建表。限时先跑完一整册，再按风险页返工。普通版式按 GUIDE.md 的 workflow.py run 一次执行；用 PowerPoint 导出时走 adapt → finish。只在测试时调用示例。交付前逐页阅读 handoff.json 和渲染图。没有自动化依赖时，在原生软件中做等价记录。
+
+核对表格时按行名、列名、单位、数值逐格读取，不能只查全页数字是否出现。多列、重复条件或换算增加 bindings 并核实来源。长标题先缩写赘词，正文先保留结论和限制，每个媒体区为图注留足高度，先按最密集一页预演版心。表格缺字检查实际行高与换行；图像漂移先检查占位区、裁切、导出压缩与 PDF 分块；整页比例错误应重新导出。修复后复核同版式所有页面。
 
 ## 建立对照
 1. 分清事实来源、起始稿、指定模板和示例页。保留只读原件，记录文件哈希和软件版本。用 fit.py inventory 盘点起始稿，同时渲染查看每一页，核查组内、图表数据、公式、备注和隐藏页。若有起始稿必须实际使用，先列原页→新页和对象去向。逐条标保留、重排、修正、拆并或有依据的删除。禁止无理由漏页。若要求原位编辑或保留动画、链接、特殊对象，使用 Office 原生副本逐页应用目标设计和自定义版式，重绑占位符并保留对象，不能用生成器重建替代。

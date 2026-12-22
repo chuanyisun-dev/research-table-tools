@@ -41,6 +41,31 @@ def refs(text):
     groups=re.findall(r'(?i)(figure|fig\.?|table|图|表)\s*(S?\d+[a-z]?)(?![A-Za-z0-9])',text)
     return {('T' if k.lower() in ('table','表') else 'F')+v.upper() for k,v in groups}
 
+def verify_pairs(p,page):
+    """Only bind row keys with explicit, unambiguous numeric evidence."""
+    quotes=[v['quote'] for v in p['sources']]
+    def linked(label,quote):
+        expr=r'(?<![A-Za-z0-9])'+re.escape(label.strip())+r'(?![A-Za-z])\s*(?:[:：=,，]|was|为|是)?\s*'
+        for m in re.finditer(expr,quote,re.I):
+            a=TOKEN.match(quote,m.end())
+            if a:yield norm(a.group())
+    # Multi-column tables require explicit cell bindings.
+    for i,row in enumerate(p.get('table',[])[1:],2):
+        if len(row)!=2 or len(str(row[0]).strip())<2:continue
+        label=str(row[0]);val=str(row[1]).strip()
+        if not TOKEN.fullmatch(val):continue
+        found={v for q in quotes for v in linked(label,q)}
+        if len(found)==1 and norm(val) not in found:
+            raise ValueError(f'condition/value conflict slide {page} row {i}: {label} vs {sorted(found)}')
+    for entry in p.get('bindings',[]):
+        i,j=entry['cell'];q=quotes[entry['source']-1]
+        if min(i,j,entry['source'])<1:raise ValueError('one-based binding')
+        row=p['table'][i-1];snippet=norm(entry['excerpt'])
+        if not (snippet and snippet in norm(q) and norm(str(row[0])) in snippet and
+                norm(str(row[j-1])) in snippet and tokens(str(row[j-1]))<=tokens(entry['excerpt'])):
+            raise ValueError(f'cell evidence mismatch slide {page} {i},{j}')
+
+
 def validate(doc,plan):
     pages=plan['slides']
     if not pages or len(pages)!=plan['count'] or not plan['audience'].strip():raise ValueError('count or audience')
@@ -64,6 +89,7 @@ def validate(doc,plan):
         if missing:raise ValueError(f'unverified numeric tokens slide {i}: {sorted(missing)}')
         cited=set().union(*(refs(s) for s in strings+[v['where'] for v in p['sources']]))
         if cited-labels:raise ValueError(f'wrong figure/table reference on {i}: {cited-labels}')
+        verify_pairs(p,i)
         proof.append(dict(slide=i,title=p['title'],locations=loc,quotes=p['sources'],seconds=p['seconds'],
                           limit=p['limit'],numbers=sorted(observed)))
     return proof
